@@ -634,6 +634,12 @@ svg.qr {
   @page { size: A4 portrait; margin: 9mm 10mm; }
 
   html { font-size: 10pt; }
+  /* Firefox uniquement (seul a reconnaitre -moz-appearance) : son rendu
+     est un peu plus haut que celui de Chrome et faisait deborder la
+     derniere section sur une 2e page. */
+  @supports (-moz-appearance: none) {
+    html { font-size: 9.3pt; }
+  }
 
   body {
     background: #fff;

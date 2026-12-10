@@ -629,9 +629,11 @@ svg.qr {
    Impression : une page A4, texte lisible (>= 9pt)
    ------------------------------------------------------------------ */
 @media print {
-  @page { size: A4 portrait; margin: 9mm 10mm; }
+  /* Marges larges : certaines imprimantes (jet d'encre) imposent une zone
+     non imprimable plus grande, ce qui poussait tout le contenu en page 2. */
+  @page { size: A4 portrait; margin: 12mm; }
 
-  html { font-size: 10pt; }
+  html { font-size: 9.6pt; }
 
   body {
     background: #fff;
@@ -679,10 +681,15 @@ svg.qr {
   .stats { padding: 0; }
   .profil { padding: 1rem 0 0; }
 
+  /* Flex plutot que grid a l'impression : Firefox ne sait pas couper une
+     grille entre deux pages et la renvoie entiere a la page suivante. */
   .body {
     margin-top: 1rem;
-    grid-template-columns: minmax(0, 1fr) 13.5rem;
+    display: flex;
+    align-items: stretch;
   }
+  .body > .main { flex: 1 1 auto; min-width: 0; }
+  .body > .side { flex: 0 0 13.5rem; }
   .main { padding: 1rem 1.4rem 0 0; gap: 0.9rem; }
   .side { padding: 1rem 0 0 1.2rem; gap: 1rem; background: none; }
 

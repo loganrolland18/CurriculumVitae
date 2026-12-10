@@ -631,9 +631,9 @@ svg.qr {
 @media print {
   /* Marges larges : certaines imprimantes (jet d'encre) imposent une zone
      non imprimable plus grande, ce qui poussait tout le contenu en page 2. */
-  @page { size: A4 portrait; margin: 12mm; }
+  @page { size: A4 portrait; margin: 9mm 10mm; }
 
-  html { font-size: 9.6pt; }
+  html { font-size: 10pt; }
 
   body {
     background: #fff;
@@ -677,26 +677,26 @@ svg.qr {
   .qr-label { align-self: end; margin-top: 0; }
   .qr-url { align-self: start; }
 
-  .header { padding: 0 0 0.9rem; }
+  .header { padding: 0 0 0.7rem; }
+  .stats li { padding: 0.45rem 0.8rem; }
   .stats { padding: 0; }
-  .profil { padding: 1rem 0 0; }
+  .profil { padding: 0.8rem 0 0; }
 
   /* Flex plutot que grid a l'impression : Firefox ne sait pas couper une
      grille entre deux pages et la renvoie entiere a la page suivante. */
   .body {
-    margin-top: 1rem;
+    margin-top: 0.8rem;
     display: flex;
     align-items: stretch;
   }
   .body > .main { flex: 1 1 auto; min-width: 0; }
   .body > .side { flex: 0 0 13.5rem; }
-  .main { padding: 1rem 1.4rem 0 0; gap: 0.9rem; }
-  .side { padding: 1rem 0 0 1.2rem; gap: 1rem; background: none; }
+  .main { padding: 0.6rem 1.4rem 0 0; gap: 0.85rem; }
+  .side { padding: 0.6rem 0 0 1.2rem; gap: 1rem; background: none; }
 
-  .tl-item { padding-bottom: 0.45rem; break-inside: avoid; }
-  .tl-desc { line-height: 1.38; }
+  .tl-item { padding-bottom: 0.55rem; break-inside: avoid; }
   .project { break-inside: avoid; }
-  .project + .project { margin-top: 0.55rem; padding-top: 0.55rem; }
+  .project + .project { margin-top: 0.6rem; padding-top: 0.6rem; }
 
   a { text-decoration: none; }
 

@@ -354,7 +354,7 @@ svg {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0.75rem 0 0.35rem;
+  margin: 0.6rem 0 0.3rem;
 }
 .st + .sk-label { margin-top: 0; }
 
@@ -683,12 +683,13 @@ svg.qr {
     margin-top: 1rem;
     grid-template-columns: minmax(0, 1fr) 13.5rem;
   }
-  .main { padding: 1rem 1.4rem 0 0; gap: 1.1rem; }
+  .main { padding: 1rem 1.4rem 0 0; gap: 0.9rem; }
   .side { padding: 1rem 0 0 1.2rem; gap: 1rem; background: none; }
 
-  .tl-item { padding-bottom: 0.75rem; break-inside: avoid; }
+  .tl-item { padding-bottom: 0.45rem; break-inside: avoid; }
+  .tl-desc { line-height: 1.38; }
   .project { break-inside: avoid; }
-  .project + .project { margin-top: 0.7rem; padding-top: 0.7rem; }
+  .project + .project { margin-top: 0.55rem; padding-top: 0.55rem; }
 
   a { text-decoration: none; }
 

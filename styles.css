@@ -631,7 +631,11 @@ svg.qr {
 @media print {
   /* Marges larges : certaines imprimantes (jet d'encre) imposent une zone
      non imprimable plus grande, ce qui poussait tout le contenu en page 2. */
-  @page { size: A4 portrait; margin: 9mm 10mm; }
+  /* Marges portees par la page elle-meme et non par @page : Firefox
+     ignore @page quand l'option « Marges » n'est pas sur « Par defaut »,
+     et le CV se retrouvait colle aux bords. */
+  @page { size: A4 portrait; margin: 0; }
+  body { padding: 9mm 10mm !important; }
 
   html { font-size: 10pt; }
 

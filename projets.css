@@ -199,7 +199,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 
 /* Coulisses : directions et comparateur */
 .making {
-  grid-column: 1 / -1;
+  grid-column: 1 / -1; order: 3;
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.5rem);
   padding-top: clamp(1.2rem, 3vw, 2rem); border-top: 1px solid var(--border);
 }
@@ -353,6 +353,21 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 .buddy-acts button { border: 1px solid #2c3d63; background: #121c33; color: #e6ecf7; padding: 0.45rem 0.85rem; border-radius: 10px; font-size: 0.9rem; }
 .buddy-acts button:hover { border-color: var(--eye); }
 @media (prefers-reduced-motion: reduce) { .buddy * { animation: none !important; } }
+
+/* Rosëlys : vrai site */
+.ros-browser { margin-top: 0; background: #2c3a55; }
+.ros-browser .browser-bar { background: #24314a; }
+.ros-browser .browser-tabs button[aria-selected="true"] { background: #f3e9dc; color: #5d4630; }
+.ros-themes { margin-top: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
+.ros-themes p { font-weight: 600; color: #5d2140; }
+.ros-theme-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ros-theme-btns button { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid #f1d4de; background: #fff; padding: 0.35rem 0.75rem 0.35rem 0.4rem; border-radius: 999px; font-size: 0.88rem; color: #5d2140; }
+.ros-theme-btns button::before { content: ""; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+.ros-theme-btns button.is-on { border-color: #5d2140; box-shadow: 0 0 0 1px #5d2140; }
+.ros-cap { margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); }
+.making-ros { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.making-ros .mvc { margin-top: 0.6rem; }
+.making-ros .deck { margin-top: 0.6rem; }
 
 /* Rosëlys : diapositives de soutenance */
 .deck { margin-bottom: 1rem; border-radius: 14px; overflow: hidden; background: #2c3a55; box-shadow: 0 14px 34px rgba(44,58,85,0.25); }

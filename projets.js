@@ -87,8 +87,8 @@
   }
 
   /* Administration : pages dans la fenetre de navigateur */
-  var bTabs = document.querySelector('.browser-tabs');
-  var bScreen = document.querySelector('.browser-screen');
+  var bTabs = document.querySelector('.p-fid .browser-tabs');
+  var bScreen = document.querySelector('.p-fid .browser-screen');
   if (bTabs && bScreen) {
     tabs(bTabs, function (btn) { swap(bScreen, btn.getAttribute('data-src'), btn.getAttribute('data-alt')); });
     window.addEventListener('load', function () { preload(bTabs.querySelectorAll('[data-src]'), 'data-src'); });
@@ -214,6 +214,22 @@
       b.addEventListener('click', function () { ask(+b.getAttribute('data-q')); });
     });
     add('msg-ai', 'Bonjour. Posez-moi une question, je vous montre comment je la traite.');
+  }
+
+  /* Rosëlys : pages du vrai site et themes */
+  var rTabs = document.querySelector('.ros-tabs');
+  var rScreen = document.querySelector('.ros-screen');
+  if (rTabs && rScreen) {
+    var selectRos = tabs(rTabs, function (btn) { swap(rScreen, btn.getAttribute('data-src'), btn.getAttribute('data-alt')); });
+    var tBtns = document.querySelectorAll('.ros-theme-btns button');
+    Array.prototype.forEach.call(tBtns, function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(tBtns, function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+        selectRos(0, false);
+        swap(rScreen, b.getAttribute('data-src'), 'Accueil de Rosëlys avec le thème ' + b.textContent);
+      });
+    });
+    window.addEventListener('load', function () { preload(rTabs.querySelectorAll('[data-src]'), 'data-src'); preload(tBtns, 'data-src'); });
   }
 
   /* Rosëlys : diapositives */

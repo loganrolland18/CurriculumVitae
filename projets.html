@@ -172,19 +172,34 @@
     </div>
 
     <div class="p-show">
-      <figure class="deck">
-        <img class="deck-screen" src="img/projets/ros-slide-1.webp" width="1280" height="720" loading="lazy" alt="Couverture de la soutenance Rosëlys, Où fleurissent les rêves">
-        <div class="deck-tabs" role="tablist" aria-label="Diapositives de la soutenance">
-            <button role="tab" type="button" aria-selected="true" data-src="img/projets/ros-slide-1.webp" data-alt="Couverture de la soutenance Rosëlys, Où fleurissent les rêves">Couverture</button>
-            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-4.webp" data-alt="Rosëlys en chiffres : 10 tables, 9 pages PHP, 4 points AJAX, 6 protections, 5 thèmes, 3 rôles">En chiffres</button>
-            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-7.webp" data-alt="Méthodologie : conception, maquettes, base de données, développement, tests, documentation, de janvier à mars">Méthode</button>
-            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-9.webp" data-alt="Schéma physique de la base de données et ses relations">Base de données</button>
-            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-12.webp" data-alt="Les 6 protections : XSS, authentification, injection SQL, sessions, CSRF, upload">Sécurité</button>
-            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-20.webp" data-alt="Code des thèmes dynamiques sans flash au chargement">Thèmes</button>
+      <figure class="browser ros-browser">
+        <div class="browser-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <div class="browser-tabs ros-tabs" role="tablist" aria-label="Pages de Rosëlys">
+            <button role="tab" type="button" aria-selected="true" data-src="img/projets/ros-accueil.webp" data-alt="Page d'accueil de Rosëlys : le mur de post-its colorés avec les filtres par catégorie">Accueil</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-creer.webp" data-alt="Création d'un post-it : catégorie, couleur pastel, message et aperçu en direct">Créer un post</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-profil.webp" data-alt="Profil d'un utilisateur : posts publiés, likes reçus, commentaires et favoris">Profil</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-boutique.webp" data-alt="Boutique de produits dérivés : carnets, stickers, affiches">Boutique</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-inspiration.webp" data-alt="Page Inspiration : une citation tirée au hasard">Inspiration</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-admin.webp" data-alt="Panel d'administration : posts signalés, utilisateurs, boutique">Administration</button>
+          </div>
         </div>
-        <figcaption>Extraits de ma présentation de soutenance.</figcaption>
+        <img class="browser-screen ros-screen" src="img/projets/ros-accueil.webp" width="1200" height="750" alt="Page d'accueil de Rosëlys : le mur de post-its colorés avec les filtres par catégorie">
       </figure>
+      <div class="ros-themes">
+        <p>Les thèmes&nbsp;:</p>
+        <div class="ros-theme-btns" role="group" aria-label="Thème de l'accueil">
+          <button type="button" class="is-on" aria-pressed="true" data-src="img/projets/ros-accueil.webp" style="--sw:#f3e9dc">Jour</button>
+          <button type="button" aria-pressed="false" data-src="img/projets/ros-theme-etoiles.webp" style="--sw:#16234a">Nuit étoilée</button>
+          <button type="button" aria-pressed="false" data-src="img/projets/ros-theme-mystique.webp" style="--sw:#3a2a5c">Nuit mystique</button>
+          <button type="button" aria-pressed="false" data-src="img/projets/ros-theme-verre.webp" style="--sw:linear-gradient(135deg,#3a2a5c,#a8b8e8)">Effet verre</button>
+        </div>
+      </div>
+      <p class="ros-cap">Captures du vrai site, lancé en local avec ses données de test.</p>
+    </div>
 
+    <div class="making making-ros">
+      <div>
+        <h3>Sous le capot</h3>
       <div class="mvc">
         <p class="mvc-hint">Suivez une requête dans l'application&nbsp;: cliquez sur une étape.</p>
         <ol class="mvc-flow" role="tablist" aria-label="Parcours d'une requête">
@@ -199,6 +214,22 @@
           <p class="mvc-why"></p>
         </div>
         <p class="mvc-note">Code simplifié pour l'illustration.</p>
+      </div>
+      </div>
+      <div>
+        <h3>La soutenance</h3>
+      <figure class="deck">
+        <img class="deck-screen" src="img/projets/ros-slide-1.webp" width="1280" height="720" loading="lazy" alt="Couverture de la soutenance Rosëlys, Où fleurissent les rêves">
+        <div class="deck-tabs" role="tablist" aria-label="Diapositives de la soutenance">
+            <button role="tab" type="button" aria-selected="true" data-src="img/projets/ros-slide-1.webp" data-alt="Couverture de la soutenance Rosëlys, Où fleurissent les rêves">Couverture</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-4.webp" data-alt="Rosëlys en chiffres : 10 tables, 9 pages PHP, 4 points AJAX, 6 protections, 5 thèmes, 3 rôles">En chiffres</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-7.webp" data-alt="Méthodologie : conception, maquettes, base de données, développement, tests, documentation, de janvier à mars">Méthode</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-9.webp" data-alt="Schéma physique de la base de données et ses relations">Base de données</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-12.webp" data-alt="Les 6 protections : XSS, authentification, injection SQL, sessions, CSRF, upload">Sécurité</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/ros-slide-20.webp" data-alt="Code des thèmes dynamiques sans flash au chargement">Thèmes</button>
+        </div>
+        <figcaption>Extraits de ma présentation de soutenance.</figcaption>
+      </figure>
       </div>
     </div>
   </article>
@@ -228,10 +259,6 @@
     </div>
 
     <div class="p-show">
-      <div class="cop-switch" role="tablist" aria-label="Vues de Copilite">
-        <button role="tab" type="button" aria-selected="true" data-view="chat">L'assistant</button>
-        <button role="tab" type="button" aria-selected="false" data-view="buddy">Le compagnon de bureau</button>
-      </div>
       <div class="cop" data-busy="false" data-view="chat">
         <div class="cop-head"><span class="cop-dot" aria-hidden="true"></span>Copilite<span class="cop-local">local, hors ligne</span></div>
         <div class="cop-log" aria-live="polite"></div>
@@ -246,44 +273,6 @@
           <button type="button" data-q="2">Où vont mes données&nbsp;?</button>
         </div>
         <p class="cop-note">Démonstration illustrative&nbsp;: réponses pré-écrites, pas le vrai modèle.</p>
-      </div>
-      <div class="buddy" data-view="buddy" hidden>
-        <div class="buddy-stage">
-          <p class="buddy-bubble" aria-live="polite">Bonjour. Je reste sur votre second écran.</p>
-          <svg class="buddy-bot" viewBox="0 0 220 200" role="img" aria-label="Illustration du compagnon : une tête écran avec deux yeux lumineux et deux mains gantées">
-            <defs>
-              <linearGradient id="bshell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6fb"/><stop offset="1" stop-color="#c9d3e3"/></linearGradient>
-              <filter id="bglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <ellipse cx="110" cy="188" rx="62" ry="7" fill="#000" opacity=".28"/>
-            <g class="buddy-body">
-              <rect x="38" y="22" width="144" height="122" rx="34" fill="url(#bshell)"/>
-              <rect x="52" y="36" width="116" height="92" rx="24" fill="#0a0f1d"/>
-              <g class="buddy-eyes" filter="url(#bglow)">
-                <rect class="eye" x="74" y="62" width="24" height="34" rx="11"/>
-                <rect class="eye" x="122" y="62" width="24" height="34" rx="11"/>
-              </g>
-              <path class="buddy-mouth" d="M100 110 q10 7 20 0" fill="none" stroke-width="3.5" stroke-linecap="round" filter="url(#bglow)"/>
-              <rect x="96" y="144" width="28" height="14" rx="5" fill="#c9d3e3"/>
-              <rect x="70" y="156" width="80" height="22" rx="11" fill="url(#bshell)"/>
-            </g>
-            <g class="buddy-hand hand-l"><rect x="10" y="104" width="30" height="34" rx="12" fill="#2a3552"/><rect x="14" y="98" width="9" height="16" rx="4.5" fill="#2a3552"/><rect x="16" y="112" width="20" height="4" rx="2" class="glove-line"/></g>
-            <g class="buddy-hand hand-r"><rect x="180" y="104" width="30" height="34" rx="12" fill="#2a3552"/><rect x="197" y="98" width="9" height="16" rx="4.5" fill="#2a3552"/><rect x="184" y="112" width="20" height="4" rx="2" class="glove-line"/></g>
-          </svg>
-        </div>
-        <div class="buddy-ctrl">
-          <div class="buddy-colors" role="group" aria-label="Couleur des yeux">
-            <button type="button" class="is-on" data-c="#5ee0ff" style="--c:#5ee0ff" aria-label="Bleu" aria-pressed="true"></button>
-            <button type="button" data-c="#8dffb0" style="--c:#8dffb0" aria-label="Vert" aria-pressed="false"></button>
-            <button type="button" data-c="#ffc83d" style="--c:#ffc83d" aria-label="Or" aria-pressed="false"></button>
-            <button type="button" data-c="#ff7ab6" style="--c:#ff7ab6" aria-label="Rose" aria-pressed="false"></button>
-          </div>
-          <div class="buddy-acts">
-            <button type="button" data-act="talk">Lui parler</button>
-            <button type="button" data-act="wave">Saluer</button>
-          </div>
-        </div>
-        <p class="cop-note">Concept en cours de développement&nbsp;: visage écran, yeux à la couleur réglable, mains gantées, appui sur une touche pour parler. Illustration, pas une capture.</p>
       </div>
     </div>
   </article>

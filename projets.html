@@ -83,18 +83,66 @@
           <div class="phone-notch" aria-hidden="true"></div>
           <img class="phone-screen" src="img/projets/fid-accueil.webp" width="390" height="844" alt="Écran d'accueil : créer sa carte de fidélité">
         </div>
-        <div class="fid-tabs" role="tablist" aria-label="Écrans de l'application">
-          <button role="tab" type="button" aria-selected="true" data-src="img/projets/fid-accueil.webp" data-alt="Écran d'accueil : créer sa carte de fidélité"><b>Accueil</b><span>Inscription en 2 champs</span></button>
-          <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-carte.webp" data-alt="La carte du client avec son QR code et son solde de points"><b>Ma carte</b><span>QR code renouvelé</span></button>
-          <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-recompenses.webp" data-alt="Les récompenses disponibles et la progression vers les suivantes"><b>Récompenses</b><span>Progression visible</span></button>
-          <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-caisse.webp" data-alt="La caisse du vendeur en train de scanner un QR code"><b>Caisse</b><span>Scanner du vendeur</span></button>
+        <div class="fid-side">
+          <div class="fid-groups" role="group" aria-label="Choisir un utilisateur">
+            <button type="button" class="is-on" data-g="client" aria-pressed="true">Client</button>
+            <button type="button" data-g="caisse" aria-pressed="false">Vendeur</button>
+            <button type="button" data-g="gerant" aria-pressed="false">Gérant</button>
+          </div>
+          <div class="fid-tabs" role="tablist" aria-label="Écrans de l'application">
+          <button role="tab" type="button" data-group="client" aria-selected="true" data-src="img/projets/fid-accueil.webp" data-alt="Écran d'accueil : créer sa carte de fidélité"><b>Accueil</b><span>Créer sa carte</span></button>
+          <button role="tab" type="button" data-group="client" aria-selected="false" data-src="img/projets/fid-inscription.webp" data-alt="Inscription : l'adresse e-mail reçoit un code à six chiffres"><b>Inscription</b><span>Code reçu par e-mail</span></button>
+          <button role="tab" type="button" data-group="client" aria-selected="false" data-src="img/projets/fid-carte.webp" data-alt="La carte du client avec son QR code et son solde de points"><b>Ma carte</b><span>QR code renouvelé</span></button>
+          <button role="tab" type="button" data-group="client" aria-selected="false" data-src="img/projets/fid-recompenses.webp" data-alt="Les récompenses disponibles et la progression vers les suivantes"><b>Récompenses</b><span>Progression visible</span></button>
+          <button role="tab" type="button" data-group="client" aria-selected="false" data-src="img/projets/fid-profil.webp" data-alt="Le profil du client : informations, préférences, téléchargement de ses données"><b>Profil</b><span>Données et préférences</span></button>
+          <button role="tab" type="button" data-group="caisse" aria-selected="false" data-src="img/projets/fid-caisse.webp" data-alt="La caisse du vendeur en train de scanner un QR code"><b>Scanner</b><span>Viser le QR du client</span></button>
+          <button role="tab" type="button" data-group="caisse" aria-selected="false" data-src="img/projets/fid-caisse-fiche.webp" data-alt="La fiche du client à la caisse : points, dernières opérations, récompenses disponibles"><b>Fiche client</b><span>Historique et récompenses</span></button>
+          <button role="tab" type="button" data-group="caisse" aria-selected="false" data-src="img/projets/fid-caisse-recompense.webp" data-alt="Confirmation de l'utilisation d'une récompense de -10 %"><b>Récompense</b><span>Confirmation avant remise</span></button>
+          <button role="tab" type="button" data-group="caisse" aria-selected="false" data-src="img/projets/fid-caisse-fait.webp" data-alt="Confirmation : 450 points crédités au client"><b>Points crédités</b><span>Retour immédiat</span></button>
+          <button role="tab" type="button" data-group="caisse" aria-selected="false" data-src="img/projets/fid-caisse-horsligne.webp" data-alt="Mode hors connexion : noter le passage sur papier pour le saisir plus tard"><b>Hors ligne</b><span>Saisie sur papier</span></button>
+          <button role="tab" type="button" data-group="gerant" aria-selected="false" data-src="img/projets/fid-admin-mobile.webp" data-alt="L'administration du gérant sur téléphone"><b>Administration</b><span>Version téléphone</span></button>
+          </div>
         </div>
       </div>
       <figure class="browser">
-        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Administration</span></div>
-        <img src="img/projets/fid-admin.webp" width="1200" height="810" loading="lazy" alt="Tableau de bord du gérant : membres inscrits, passages du jour, récompenses utilisées, panier moyen, graphique des passages">
-        <figcaption>Tableau de bord du gérant. Captures du site d'essai, données fictives.</figcaption>
+        <div class="browser-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <div class="browser-tabs" role="tablist" aria-label="Pages de l'administration">
+            <button role="tab" type="button" aria-selected="true" data-src="img/projets/fid-admin.webp" data-alt="Tableau de bord du gérant : membres inscrits, passages du jour, récompenses utilisées, panier moyen, graphique des passages">Tableau de bord</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-admin-membres.webp" data-alt="Liste des membres avec leurs points et leur dernier passage">Membres</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-admin-recompenses.webp" data-alt="Gestion des récompenses proposées aux clients">Récompenses</button>
+            <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-admin-reglages.webp" data-alt="Réglages des points : combien de points par euro dépensé">Réglages</button>
+          </div>
+        </div>
+        <img class="browser-screen" src="img/projets/fid-admin.webp" width="1200" height="810" loading="lazy" alt="Tableau de bord du gérant : membres inscrits, passages du jour, récompenses utilisées, panier moyen, graphique des passages">
+        <figcaption>Captures du site d'essai, données fictives.</figcaption>
       </figure>
+    </div>
+
+    <div class="making">
+      <div class="making-dirs">
+        <h3>Trois directions explorées</h3>
+        <p>Pour la refonte de l'interface, j'ai maquetté trois ambiances pour l'écran principal avant de choisir.</p>
+        <ul class="dirs">
+          <li><img src="img/projets/fid-dir-a.webp" width="390" height="844" loading="lazy" alt="Direction A, magazine : grand titre de la boutique et solde en pastille"><span><b>A.</b> Magazine</span></li>
+          <li><img src="img/projets/fid-dir-b.webp" width="390" height="844" loading="lazy" alt="Direction B, interface de jeu : jauge de points et carte à QR code"><span><b>B.</b> Interface de jeu</span></li>
+          <li><img src="img/projets/fid-dir-c.webp" width="390" height="844" loading="lazy" alt="Direction C, tableau des scores : solde et QR code côte à côte"><span><b>C.</b> Tableau des scores</span></li>
+        </ul>
+      </div>
+      <div class="making-cmp">
+        <h3>De la maquette au produit</h3>
+        <p>Glissez pour comparer la maquette et l'application développée.</p>
+        <div class="cmp-switch" role="group" aria-label="Écran à comparer">
+          <button type="button" class="is-on" aria-pressed="true" data-a="img/projets/fid-maq-carte.webp" data-b="img/projets/fid-carte.webp">Ma carte</button>
+          <button type="button" aria-pressed="false" data-a="img/projets/fid-maq-recompenses.webp" data-b="img/projets/fid-recompenses.webp">Récompenses</button>
+        </div>
+        <div class="cmp" style="--pos: 50%">
+          <img class="cmp-b" src="img/projets/fid-carte.webp" width="390" height="844" loading="lazy" alt="Application développée">
+          <img class="cmp-a" src="img/projets/fid-maq-carte.webp" width="390" height="844" loading="lazy" alt="Première maquette">
+          <span class="cmp-tag cmp-tag-a">Maquette</span><span class="cmp-tag cmp-tag-b">Développé</span>
+          <span class="cmp-line" aria-hidden="true"></span>
+          <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Position du comparateur, de la maquette à l'application">
+        </div>
+      </div>
     </div>
   </article>
 
@@ -237,7 +285,7 @@
 
       <h3>Ce que j'ai fait</h3>
       <ul class="did">
-        <li>Trois pistes présentées&nbsp;: la plume, le sceau, le jeu de mots</li>
+        <li>Quatre propositions&nbsp;: la plume, le sceau, le livre et la main qui écrit</li>
         <li>Le sceau retenu&nbsp;: grand R traversé d'une plume dorée, texte circulaire</li>
         <li>Déclinaisons&nbsp;: logo seul, version complète avec bandeau, fichiers pour l'impression</li>
       </ul>
@@ -246,13 +294,15 @@
 
     <div class="p-show">
       <div class="rim">
-        <div class="rim-switch" role="tablist" aria-label="Versions du logo">
-          <button role="tab" type="button" aria-selected="true" data-v="sceau">Le sceau</button>
-          <button role="tab" type="button" aria-selected="false" data-v="complet">Version complète</button>
-        </div>
         <div class="rim-frame">
-          <img class="rim-img is-on" data-v="sceau" src="img/projets/rimbauche-sceau.webp" width="900" height="900" alt="Logo Rimbauche : sceau vert forêt, grand R crème traversé d'une plume dorée, texte circulaire Rimbauche, Charleville-Mézières, entreprise éphémère">
-          <img class="rim-img" data-v="complet" src="img/projets/rimbauche-complet.webp" width="1280" height="720" alt="Version complète du logo Rimbauche avec le nom, la mention entreprise éphémère et un bandeau vert">
+          <img class="rim-big" src="img/projets/rimbauche-complet.webp" width="1280" height="720" loading="lazy" alt="Version complète du logo Rimbauche retenu : le sceau, le nom, la mention entreprise éphémère et un bandeau vert">
+        </div>
+        <p class="rim-cap">Piste retenue&nbsp;: <b>le sceau</b></p>
+        <div class="rim-pistes" role="tablist" aria-label="Pistes présentées">
+          <button role="tab" type="button" aria-selected="true" data-big="img/projets/rimbauche-complet.webp" data-name="le sceau" data-alt="Version complète du logo Rimbauche retenu : le sceau, le nom, la mention entreprise éphémère et un bandeau vert"><img src="img/projets/rim-piste-sceau.webp" width="520" height="520" loading="lazy" alt=""><span>Le sceau<em>retenu</em></span></button>
+          <button role="tab" type="button" aria-selected="false" data-big="img/projets/rim-piste-plume-complet.webp" data-name="la plume" data-alt="Piste la plume : plume bleu nuit et nom en italique"><img src="img/projets/rim-piste-plume.webp" width="520" height="520" loading="lazy" alt=""><span>La plume</span></button>
+          <button role="tab" type="button" aria-selected="false" data-big="img/projets/rim-piste-livre-complet.webp" data-name="le livre" data-alt="Piste le livre : plume orange sur un livre ouvert, nom en deux couleurs"><img src="img/projets/rim-piste-livre.webp" width="520" height="520" loading="lazy" alt=""><span>Le livre</span></button>
+          <button role="tab" type="button" aria-selected="false" data-big="img/projets/rim-piste-main-complet.webp" data-name="la main qui écrit" data-alt="Piste la main qui écrit : main tenant une plume, nom en deux couleurs"><img src="img/projets/rim-piste-main.webp" width="520" height="520" loading="lazy" alt=""><span>La main</span></button>
         </div>
       </div>
     </div>

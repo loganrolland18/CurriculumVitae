@@ -46,24 +46,68 @@
     });
   });
 
-  /* ---------- 01 Fidelite : ecrans du telephone ---------- */
+  /* Remplace une image en fondu */
+  function swap(img, src, alt) {
+    if (img.getAttribute('src') === src) return;
+    if (reduce) { img.src = src; img.alt = alt; return; }
+    img.classList.add('is-fading');
+    setTimeout(function () { img.src = src; img.alt = alt; img.classList.remove('is-fading'); }, 180);
+  }
+  function preload(nodes, attr) {
+    Array.prototype.forEach.call(nodes, function (b) { var im = new Image(); im.src = b.getAttribute(attr); });
+  }
+
+  /* ---------- 01 Fidelite : ecrans du telephone, par utilisateur ---------- */
   var fidTabs = document.querySelector('.fid-tabs');
   var screen = document.querySelector('.phone-screen');
   if (fidTabs && screen) {
-    // Precharge les ecrans pour un changement instantane
-    Array.prototype.forEach.call(fidTabs.querySelectorAll('[data-src]'), function (b) {
-      var im = new Image(); im.src = b.getAttribute('data-src');
+    var fidBtns = fidTabs.querySelectorAll('[role="tab"]');
+    var selectFid = tabs(fidTabs, function (btn) { swap(screen, btn.getAttribute('data-src'), btn.getAttribute('data-alt')); });
+    var groups = document.querySelectorAll('.fid-groups button');
+    var showGroup = function (g) {
+      var first = -1;
+      Array.prototype.forEach.call(fidBtns, function (b, k) {
+        var inG = b.getAttribute('data-group') === g;
+        b.hidden = !inG;
+        if (inG && first < 0) first = k;
+      });
+      selectFid(first, false);
+    };
+    Array.prototype.forEach.call(groups, function (gb) {
+      gb.addEventListener('click', function () {
+        Array.prototype.forEach.call(groups, function (x) {
+          x.classList.toggle('is-on', x === gb); x.setAttribute('aria-pressed', String(x === gb));
+        });
+        showGroup(gb.getAttribute('data-g'));
+      });
     });
-    tabs(fidTabs, function (btn) {
-      var src = btn.getAttribute('data-src');
-      if (screen.getAttribute('src') === src) return;
-      if (reduce) { screen.src = src; screen.alt = btn.getAttribute('data-alt'); return; }
-      screen.classList.add('is-fading');
-      setTimeout(function () {
-        screen.src = src;
-        screen.alt = btn.getAttribute('data-alt');
-        screen.classList.remove('is-fading');
-      }, 180);
+    showGroup('client');
+    // Precharge apres le chargement de la page, pour ne pas la ralentir
+    window.addEventListener('load', function () { preload(fidBtns, 'data-src'); });
+  }
+
+  /* Administration : pages dans la fenetre de navigateur */
+  var bTabs = document.querySelector('.browser-tabs');
+  var bScreen = document.querySelector('.browser-screen');
+  if (bTabs && bScreen) {
+    tabs(bTabs, function (btn) { swap(bScreen, btn.getAttribute('data-src'), btn.getAttribute('data-alt')); });
+    window.addEventListener('load', function () { preload(bTabs.querySelectorAll('[data-src]'), 'data-src'); });
+  }
+
+  /* Comparateur maquette / application */
+  var cmp = document.querySelector('.cmp');
+  if (cmp) {
+    var range = cmp.querySelector('.cmp-range');
+    var ia = cmp.querySelector('.cmp-a'), ib = cmp.querySelector('.cmp-b');
+    range.addEventListener('input', function () { cmp.style.setProperty('--pos', range.value + '%'); });
+    var cbtns = document.querySelectorAll('.cmp-switch button');
+    Array.prototype.forEach.call(cbtns, function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(cbtns, function (x) {
+          x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b));
+        });
+        ia.src = b.getAttribute('data-a'); ib.src = b.getAttribute('data-b');
+      });
     });
   }
 
@@ -203,15 +247,16 @@
     reply('<p class="btext">Tape une commande pour voir ce que je sais faire.</p>');
   }
 
-  /* ---------- 05 Rimbauche : versions du logo ---------- */
-  var rimSwitch = document.querySelector('.rim-switch');
-  if (rimSwitch) {
-    var imgs = document.querySelectorAll('.rim-img');
-    tabs(rimSwitch, function (btn) {
-      var v = btn.getAttribute('data-v');
-      Array.prototype.forEach.call(imgs, function (im) {
-        im.classList.toggle('is-on', im.getAttribute('data-v') === v);
-      });
+  /* ---------- 05 Rimbauche : pistes du logo ---------- */
+  var pistes = document.querySelector('.rim-pistes');
+  var big = document.querySelector('.rim-big');
+  if (pistes && big) {
+    var cap = document.querySelector('.rim-cap');
+    tabs(pistes, function (btn) {
+      swap(big, btn.getAttribute('data-big'), btn.getAttribute('data-alt'));
+      var retenu = btn.querySelector('em');
+      cap.innerHTML = (retenu ? 'Piste retenue' : 'Piste proposée') + '&nbsp;: <b>' + btn.getAttribute('data-name') + '</b>';
     });
+    window.addEventListener('load', function () { preload(pistes.querySelectorAll('[data-big]'), 'data-big'); });
   }
 })();

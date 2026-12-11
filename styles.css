@@ -628,7 +628,11 @@ svg.qr {
 /* ------------------------------------------------------------------
    Impression : une page A4, texte lisible (>= 9pt)
    ------------------------------------------------------------------ */
+.projects-link { font-weight: 600; color: var(--accent); text-decoration: none; }
+.projects-link:hover { text-decoration: underline; }
+
 @media print {
+  .screen-only { display: none !important; }
   /* Marges larges : certaines imprimantes (jet d'encre) imposent une zone
      non imprimable plus grande, ce qui poussait tout le contenu en page 2. */
   @page { size: A4 portrait; margin: 9mm 10mm; }

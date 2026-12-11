@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets de Logan Rolland : développeur full stack web &amp; web mobile</title>
+<meta name="description" content="Portfolio de Logan Rolland : application de fidélité pour commerçants (React, TypeScript, Supabase), Rosëlys (PHP MVC), Copilite (assistant IA local), blouBot et design.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Projets de Logan Rolland">
+<meta property="og:description" content="Applications web, IA locale et design, conçus et développés seul.">
+<meta name="theme-color" content="#1d4fc4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4fc4'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3ELR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="projets.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Retour au CV de Logan Rolland">
+    <svg class="brand-badge" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,1 185.7,50.5 185.7,149.5 100,199 14.3,149.5 14.3,50.5" fill="#0f2c73"/><polygon points="100,12 176.2,56 176.2,144 100,188 23.8,144 23.8,56" fill="#1d4fc4"/><text x="100" y="123" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="68" fill="#fff">LR</text></svg>
+    <span>Logan Rolland</span>
+  </a>
+  <nav class="top-nav" aria-label="Navigation principale">
+    <a href="./">CV</a>
+    <a href="projets.html" aria-current="page">Projets</a>
+    <a class="top-cta" href="mailto:logan.rolland18@gmail.com">Me contacter</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="intro-kicker">Portfolio</p>
+    <h1>Ce que j'ai conçu, codé et mis en ligne, seul.</h1>
+    <p class="intro-lead">Développeur full stack web &amp; web mobile, je mène mes projets de bout en bout&nbsp;: besoin, maquette, base de données, code, mise en production. Chaque projet ci-dessous se manipule&nbsp;: cliquez, testez.</p>
+
+    <ol class="index" aria-label="Sommaire des projets">
+      <li><a href="#fidelite">Application de fidélité<small>Produit freelance</small></a></li>
+      <li><a href="#roselys">Rosëlys<small>Titre professionnel</small></a></li>
+      <li><a href="#copilite">Copilite<small>IA 100&nbsp;% locale</small></a></li>
+      <li><a href="#bloubot">blouBot<small>Bot Discord</small></a></li>
+      <li><a href="#rimbauche">Logo Rimbauche<small>Design</small></a></li>
+    </ol>
+
+    <div class="filters" role="group" aria-label="Filtrer les projets">
+      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">Tout</button>
+      <button type="button" class="chip" data-filter="web" aria-pressed="false">Web &amp; produit</button>
+      <button type="button" class="chip" data-filter="ia" aria-pressed="false">IA &amp; outils</button>
+      <button type="button" class="chip" data-filter="design" aria-pressed="false">Design</button>
+    </div>
+  </section>
+
+  <!-- ===================== 01 FIDELITE ===================== -->
+  <article class="project p-fid" id="fidelite" data-cat="web design">
+    <div class="p-text">
+      <p class="p-num">Produit freelance</p>
+      <h2>Application de fidélité pour commerçants</h2>
+      <p class="p-pitch">Une carte de fidélité dans le téléphone du client, un scanner dans celui du vendeur, un tableau de bord pour le gérant. Un produit pensé pour être revendu à plusieurs boutiques.</p>
+
+      <dl class="facts">
+        <div><dt>Rôle</dt><dd>Seul, de A à Z</dd></div>
+        <div><dt>Client</dt><dd>Boutique de jeux vidéo, Sedan</dd></div>
+        <div><dt>Statut</dt><dd>V1 en test avec le 1er client</dd></div>
+      </dl>
+
+      <h3>Ce que j'ai fait</h3>
+      <ul class="did">
+        <li>Recueil du besoin avec le gérant, devis en lots, maquettes puis refonte complète de l'interface pour un rendu «&nbsp;site officiel&nbsp;»</li>
+        <li>Côté client&nbsp;: inscription sans mot de passe, carte à QR code qui se renouvelle, points et récompenses</li>
+        <li>Côté boutique&nbsp;: caisse sur téléphone avec scanner, saisie de code en secours, journal des passages</li>
+        <li>Côté gérant&nbsp;: tableau de bord, membres, récompenses, équipe, réglages des points</li>
+        <li>Mise en production&nbsp;: base de test séparée, conditions d'utilisation et confidentialité communes à tous les clients</li>
+      </ul>
+      <ul class="stack" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Supabase</li><li>PostgreSQL</li><li>PWA</li><li>Playwright</li></ul>
+    </div>
+
+    <div class="p-show">
+      <div class="fid-stage">
+        <div class="phone" aria-live="polite">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <img class="phone-screen" src="img/projets/fid-accueil.webp" width="390" height="844" alt="Écran d'accueil : créer sa carte de fidélité">
+        </div>
+        <div class="fid-tabs" role="tablist" aria-label="Écrans de l'application">
+          <button role="tab" type="button" aria-selected="true" data-src="img/projets/fid-accueil.webp" data-alt="Écran d'accueil : créer sa carte de fidélité"><b>Accueil</b><span>Inscription en 2 champs</span></button>
+          <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-carte.webp" data-alt="La carte du client avec son QR code et son solde de points"><b>Ma carte</b><span>QR code renouvelé</span></button>
+          <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-recompenses.webp" data-alt="Les récompenses disponibles et la progression vers les suivantes"><b>Récompenses</b><span>Progression visible</span></button>
+          <button role="tab" type="button" aria-selected="false" data-src="img/projets/fid-caisse.webp" data-alt="La caisse du vendeur en train de scanner un QR code"><b>Caisse</b><span>Scanner du vendeur</span></button>
+        </div>
+      </div>
+      <figure class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Administration</span></div>
+        <img src="img/projets/fid-admin.webp" width="1200" height="810" loading="lazy" alt="Tableau de bord du gérant : membres inscrits, passages du jour, récompenses utilisées, panier moyen, graphique des passages">
+        <figcaption>Tableau de bord du gérant. Captures du site d'essai, données fictives.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ===================== 02 ROSELYS ===================== -->
+  <article class="project p-ros" id="roselys" data-cat="web">
+    <div class="p-text">
+      <p class="p-num">Projet de certification</p>
+      <h2>Rosëlys, plateforme de poésie avec boutique</h2>
+      <p class="p-pitch">Un lieu où chacun publie ses poèmes, avec une boutique intégrée. Mon projet de certification pour le titre Développeur Web et Web Mobile, écrit sans framework.</p>
+
+      <dl class="facts">
+        <div><dt>Cadre</dt><dd>Titre pro DWWM, 2024-2025</dd></div>
+        <div><dt>Rôle</dt><dd>Seul, soutenu devant jury</dd></div>
+        <div><dt>Approche</dt><dd>PHP 8.2 sans framework</dd></div>
+      </dl>
+
+      <h3>Ce que j'ai fait</h3>
+      <ul class="did">
+        <li>Architecture MVC écrite à la main, accès aux données en PDO</li>
+        <li>Boutique&nbsp;: catalogue, panier en AJAX, gestion des stocks et des commandes</li>
+        <li>Communauté&nbsp;: publication des poèmes, modération, administration</li>
+        <li>Sécurité&nbsp;: jetons CSRF, protection XSS, limitation des tentatives, anonymisation des comptes supprimés</li>
+        <li>Univers graphique doux et poétique, pensé pour la lecture</li>
+      </ul>
+      <ul class="stack" aria-label="Technologies"><li>PHP 8.2</li><li>POO</li><li>MVC</li><li>MySQL</li><li>PDO</li><li>JavaScript</li><li>AJAX</li></ul>
+    </div>
+
+    <div class="p-show">
+      <div class="mvc">
+        <p class="mvc-hint">Suivez une requête dans l'application&nbsp;: cliquez sur une étape.</p>
+        <ol class="mvc-flow" role="tablist" aria-label="Parcours d'une requête">
+          <li><button role="tab" type="button" aria-selected="true" data-step="0"><b>Routeur</b><span>index.php</span></button></li>
+          <li><button role="tab" type="button" aria-selected="false" data-step="1"><b>Contrôleur</b><span>Panier</span></button></li>
+          <li><button role="tab" type="button" aria-selected="false" data-step="2"><b>Modèle</b><span>PDO + MySQL</span></button></li>
+          <li><button role="tab" type="button" aria-selected="false" data-step="3"><b>Vue</b><span>HTML échappé</span></button></li>
+        </ol>
+        <div class="mvc-panel" role="tabpanel" aria-live="polite">
+          <p class="mvc-title"></p>
+          <pre class="mvc-code"><code></code></pre>
+          <p class="mvc-why"></p>
+        </div>
+        <p class="mvc-note">Code simplifié pour l'illustration.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===================== 03 COPILITE ===================== -->
+  <article class="project p-cop" id="copilite" data-cat="ia">
+    <div class="p-text">
+      <p class="p-num">Projet personnel, IA</p>
+      <h2>Copilite, assistant IA 100&nbsp;% local</h2>
+      <p class="p-pitch">Un assistant personnel sur ordinateur qui tourne entièrement sur la machine&nbsp;: aucune conversation n'est envoyée dans le cloud. Mon terrain de jeu pour apprendre l'IA en profondeur.</p>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Application de bureau</dd></div>
+        <div><dt>Rôle</dt><dd>Conçu et développé seul</dd></div>
+        <div><dt>Statut</dt><dd>En refonte, compagnon de bureau</dd></div>
+      </dl>
+
+      <h3>Ce que j'ai fait</h3>
+      <ul class="did">
+        <li>Modèle de langage exécuté en local avec Ollama, interface en Tauri</li>
+        <li>Recherche web écrite en Rust, résultats injectés dans le contexte avec la date du jour</li>
+        <li>Reconnaissance vocale avec faster-whisper pour lui parler directement</li>
+        <li>Historique et réglages stockés en local (SQLite)</li>
+        <li>En cours&nbsp;: allègement pour tourner à côté des jeux, et un compagnon de bureau animé sur l'écran secondaire</li>
+      </ul>
+      <ul class="stack" aria-label="Technologies"><li>Rust</li><li>Tauri 2</li><li>Ollama</li><li>LLM</li><li>SQLite</li><li>Python</li><li>faster-whisper</li></ul>
+    </div>
+
+    <div class="p-show">
+      <div class="cop" data-busy="false">
+        <div class="cop-head"><span class="cop-dot" aria-hidden="true"></span>Copilite<span class="cop-local">local, hors ligne</span></div>
+        <div class="cop-log" aria-live="polite"></div>
+        <ol class="cop-pipe" aria-label="Étapes de traitement">
+          <li data-p="ctx">Contexte (date, heure)</li>
+          <li data-p="web">Recherche web</li>
+          <li data-p="llm">Modèle local</li>
+        </ol>
+        <div class="cop-asks" role="group" aria-label="Questions d'exemple">
+          <button type="button" data-q="0">Quel jour sommes-nous&nbsp;?</button>
+          <button type="button" data-q="1">Quoi de neuf sur Tauri&nbsp;?</button>
+          <button type="button" data-q="2">Où vont mes données&nbsp;?</button>
+        </div>
+        <p class="cop-note">Démonstration illustrative&nbsp;: réponses pré-écrites, pas le vrai modèle.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===================== 04 BLOUBOT ===================== -->
+  <article class="project p-bot" id="bloubot" data-cat="ia">
+    <div class="p-text">
+      <p class="p-num">Projet personnel</p>
+      <h2>blouBot, bot Discord communautaire</h2>
+      <p class="p-pitch">Un bot privé pour une petite communauté de joueurs&nbsp;: support par tickets, liste de films à regarder ensemble, statistiques de jeu et commandes fun.</p>
+
+      <dl class="facts">
+        <div><dt>Pour</dt><dd>Communauté Valorant privée</dd></div>
+        <div><dt>Rôle</dt><dd>Seul</dd></div>
+        <div><dt>Hébergement</dt><dd>PM2 sous Windows</dd></div>
+      </dl>
+
+      <h3>Ce que j'ai fait</h3>
+      <ul class="did">
+        <li>Architecture en commandes slash, une commande par module</li>
+        <li>Système de tickets pour le support des membres</li>
+        <li>Watchlist de films alimentée par l'API TMDB</li>
+        <li>Statistiques Valorant via l'API HenrikDev, après la restriction de l'API officielle</li>
+        <li>Statut tournant et déploiement persistant avec PM2</li>
+      </ul>
+      <ul class="stack" aria-label="Technologies"><li>Node.js</li><li>discord.js v14</li><li>ES modules</li><li>API REST</li><li>PM2</li></ul>
+    </div>
+
+    <div class="p-show">
+      <div class="bot">
+        <div class="bot-head"># général</div>
+        <div class="bot-log" aria-live="polite"></div>
+        <div class="bot-cmds" role="group" aria-label="Commandes à essayer">
+          <button type="button" data-c="0">/watchlist ajouter</button>
+          <button type="button" data-c="1">/ticket ouvrir</button>
+          <button type="button" data-c="2">/valorant profil</button>
+        </div>
+        <p class="bot-note">Illustration de l'interface, données d'exemple.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===================== 05 RIMBAUCHE ===================== -->
+  <article class="project p-rim" id="rimbauche" data-cat="design">
+    <div class="p-text">
+      <p class="p-num">Design</p>
+      <h2>Logo de Rimbauche, entreprise éphémère</h2>
+      <p class="p-pitch">Rimbauche, c'est Rimbaud et embauche&nbsp;: une entreprise éphémère à Charleville-Mézières, la ville du poète. J'ai conçu son identité.</p>
+
+      <dl class="facts">
+        <div><dt>Cadre</dt><dd>Programme France Travail</dd></div>
+        <div><dt>Rôle</dt><dd>Direction artistique du logo</dd></div>
+        <div><dt>Résultat</dt><dd>Retenu par l'équipe</dd></div>
+      </dl>
+
+      <h3>Ce que j'ai fait</h3>
+      <ul class="did">
+        <li>Trois pistes présentées&nbsp;: la plume, le sceau, le jeu de mots</li>
+        <li>Le sceau retenu&nbsp;: grand R traversé d'une plume dorée, texte circulaire</li>
+        <li>Déclinaisons&nbsp;: logo seul, version complète avec bandeau, fichiers pour l'impression</li>
+      </ul>
+      <ul class="stack" aria-label="Technologies"><li>Canva</li><li>Vectorisation SVG</li><li>Identité visuelle</li></ul>
+    </div>
+
+    <div class="p-show">
+      <div class="rim">
+        <div class="rim-switch" role="tablist" aria-label="Versions du logo">
+          <button role="tab" type="button" aria-selected="true" data-v="sceau">Le sceau</button>
+          <button role="tab" type="button" aria-selected="false" data-v="complet">Version complète</button>
+        </div>
+        <div class="rim-frame">
+          <img class="rim-img is-on" data-v="sceau" src="img/projets/rimbauche-sceau.webp" width="900" height="900" alt="Logo Rimbauche : sceau vert forêt, grand R crème traversé d'une plume dorée, texte circulaire Rimbauche, Charleville-Mézières, entreprise éphémère">
+          <img class="rim-img" data-v="complet" src="img/projets/rimbauche-complet.webp" width="1280" height="720" alt="Version complète du logo Rimbauche avec le nom, la mention entreprise éphémère et un bandeau vert">
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="outro">
+    <h2>Un projet, une alternance, une question&nbsp;?</h2>
+    <p>Je cherche une alternance en Bachelor 3 Concepteur de solutions digitales, disponible immédiatement.</p>
+    <div class="outro-actions">
+      <a class="btn btn-main" href="mailto:logan.rolland18@gmail.com">logan.rolland18@gmail.com</a>
+      <a class="btn" href="tel:+33695582307">06 95 58 23 07</a>
+      <a class="btn" href="./">Voir mon CV</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Logan Rolland, Sedan (Ardennes)</footer>
+
+<script src="projets.js" defer></script>
+</body>
+</html>

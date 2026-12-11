@@ -317,6 +317,52 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 .cop[data-busy="true"] .cop-asks button { opacity: 0.5; pointer-events: none; }
 .cop-note { margin-top: 0.8rem; font-size: 0.78rem; color: #7f8fb0; }
 
+.cop-switch { display: inline-flex; gap: 0.2rem; background: var(--bg); border-radius: 999px; padding: 0.22rem; margin-bottom: 0.8rem; }
+.cop-switch button { border: 0; background: transparent; padding: 0.4rem 0.9rem; border-radius: 999px; font-weight: 500; font-size: 0.92rem; color: var(--text-2); }
+.cop-switch button[aria-selected="true"] { background: #0d1426; color: #fff; }
+.p-cop [hidden] { display: none !important; }
+
+.buddy { --eye: #5ee0ff; background: radial-gradient(120% 100% at 50% 0%, #1a2747 0%, #0d1426 60%); color: #e6ecf7; border-radius: 18px; padding: clamp(1rem, 3vw, 1.4rem); }
+.buddy-stage { position: relative; display: grid; place-items: center; padding-top: 3.4rem; min-height: 19rem; }
+.buddy-bot { width: min(280px, 80%); overflow: visible; }
+.buddy-bot .eye { fill: var(--eye); transform-box: fill-box; transform-origin: center; animation: bblink 5s infinite; transition: fill .3s; }
+.buddy-mouth { stroke: var(--eye); transition: stroke .3s, d .3s; }
+.buddy-body { animation: bfloat 4s ease-in-out infinite; }
+.glove-line { fill: var(--eye); opacity: .8; transition: fill .3s; }
+.hand-l { animation: bfloat 4s ease-in-out infinite .2s; }
+.hand-r { transform-box: fill-box; transform-origin: 50% 100%; animation: bfloat 4s ease-in-out infinite .4s; }
+.buddy.is-waving .hand-r { animation: bwave .5s ease-in-out 3; }
+.buddy.is-talking .buddy-mouth { animation: btalk .25s ease-in-out 8 alternate; }
+.buddy.is-happy .eye { animation: none; height: 14px; y: 76px; rx: 7px; }
+@keyframes bblink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes bfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes bwave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-22deg); } }
+@keyframes btalk { from { transform: scaleY(1); } to { transform: scaleY(2.2); } }
+.buddy-mouth { transform-box: fill-box; transform-origin: center; }
+.buddy-bubble {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  max-width: 90%; width: max-content; background: #fff; color: #0d1426; font-weight: 500;
+  padding: 0.5rem 0.9rem; border-radius: 14px; font-size: 0.92rem; text-align: center;
+}
+.buddy-bubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.buddy-ctrl { margin-top: 0.8rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.7rem; align-items: center; }
+.buddy-colors { display: flex; gap: 0.45rem; }
+.buddy-colors button { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid transparent; background: var(--c); box-shadow: inset 0 0 0 3px #0d1426; }
+.buddy-colors button.is-on { border-color: #fff; }
+.buddy-acts { display: flex; gap: 0.45rem; }
+.buddy-acts button { border: 1px solid #2c3d63; background: #121c33; color: #e6ecf7; padding: 0.45rem 0.85rem; border-radius: 10px; font-size: 0.9rem; }
+.buddy-acts button:hover { border-color: var(--eye); }
+@media (prefers-reduced-motion: reduce) { .buddy * { animation: none !important; } }
+
+/* Rosëlys : diapositives de soutenance */
+.deck { margin-bottom: 1rem; border-radius: 14px; overflow: hidden; background: #2c3a55; box-shadow: 0 14px 34px rgba(44,58,85,0.25); }
+.deck-screen { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: opacity .25s; }
+.deck-screen.is-fading { opacity: 0; }
+.deck-tabs { display: flex; gap: 0.25rem; padding: 0.45rem; overflow-x: auto; scrollbar-width: none; background: #24314a; }
+.deck-tabs button { border: 0; background: transparent; color: #c9d3e6; font-size: 0.82rem; padding: 0.3rem 0.65rem; border-radius: 7px; white-space: nowrap; }
+.deck-tabs button[aria-selected="true"] { background: #d9a66b; color: #24314a; font-weight: 600; }
+.deck figcaption { padding: 0 0.8rem 0.6rem; font-size: 0.78rem; color: #aab6cc; background: #24314a; }
+
 /* ------------------------------------------------------------------
    04 blouBot : salon de discussion
    ------------------------------------------------------------------ */

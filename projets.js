@@ -126,13 +126,13 @@
     },
     {
       t: 'Le modèle parle à la base en requête préparée',
-      code: '$req = $this-&gt;pdo-&gt;prepare(\n  <span class="s">\'UPDATE produits SET stock = stock - 1\n   WHERE id = :id AND stock &gt; 0\'</span>\n);\n$req-&gt;execute([<span class="s">\'id\'</span> =&gt; $id]);',
+      code: '$req = $this-&gt;pdo-&gt;prepare(\n  <span class="s">\'UPDATE shop_items SET stock = stock - 1\n   WHERE id = :id AND stock &gt; 0\'</span>\n);\n$req-&gt;execute([<span class="s">\'id\'</span> =&gt; $id]);',
       why: 'Les <strong>requêtes préparées PDO</strong> empêchent l\'injection SQL, et la condition sur le stock évite de vendre un article épuisé.'
     },
     {
       t: 'La vue affiche sans faire confiance aux données',
-      code: '&lt;h3&gt;&lt;?= htmlspecialchars($poeme-&gt;titre) ?&gt;&lt;/h3&gt;\n&lt;p class=<span class="s">"auteur"</span>&gt;\n  &lt;?= htmlspecialchars($poeme-&gt;auteur) ?&gt;\n&lt;/p&gt;',
-      why: 'Tout ce qui vient d\'un utilisateur est <strong>échappé à l\'affichage</strong> : un poème ne peut pas cacher de script (protection XSS).'
+      code: '&lt;div class=<span class="s">"post-it"</span>&gt;\n  &lt;?= htmlspecialchars($post-&gt;contenu) ?&gt;\n  &lt;span&gt;&lt;?= htmlspecialchars($post-&gt;pseudo) ?&gt;&lt;/span&gt;\n&lt;/div&gt;',
+      why: 'Tout ce qui vient d\'un utilisateur est <strong>échappé à l\'affichage</strong> : un post-it ne peut pas cacher de script (protection XSS).'
     }
   ];
   var flow = document.querySelector('.mvc-flow');
@@ -214,6 +214,49 @@
       b.addEventListener('click', function () { ask(+b.getAttribute('data-q')); });
     });
     add('msg-ai', 'Bonjour. Posez-moi une question, je vous montre comment je la traite.');
+  }
+
+  /* Rosëlys : diapositives */
+  var dTabs = document.querySelector('.deck-tabs');
+  var dScreen = document.querySelector('.deck-screen');
+  if (dTabs && dScreen) {
+    tabs(dTabs, function (btn) { swap(dScreen, btn.getAttribute('data-src'), btn.getAttribute('data-alt')); });
+    window.addEventListener('load', function () { preload(dTabs.querySelectorAll('[data-src]'), 'data-src'); });
+  }
+
+  /* Copilite : assistant / compagnon */
+  var cSwitch = document.querySelector('.cop-switch');
+  if (cSwitch) {
+    var views = document.querySelectorAll('.p-cop [data-view]:not(button)');
+    tabs(cSwitch, function (btn) {
+      var v = btn.getAttribute('data-view');
+      Array.prototype.forEach.call(views, function (el) { el.hidden = el.getAttribute('data-view') !== v; });
+    });
+  }
+  var buddy = document.querySelector('.buddy');
+  if (buddy) {
+    var bubble = buddy.querySelector('.buddy-bubble');
+    var LINES = ['Une recherche à lancer ? Je m\'en occupe.', 'Tout reste sur cet ordinateur, rien ne part dans le cloud.', 'Appuyez sur votre touche, je vous écoute.', 'Mes yeux changent de couleur, essayez.'];
+    var li = 0, timer;
+    var mood = function (cls, ms) {
+      buddy.classList.add(cls);
+      setTimeout(function () { buddy.classList.remove(cls); }, ms);
+    };
+    Array.prototype.forEach.call(buddy.querySelectorAll('.buddy-colors button'), function (b, k, all) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(all, function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+        buddy.style.setProperty('--eye', b.getAttribute('data-c'));
+        mood('is-happy', 700);
+      });
+    });
+    buddy.querySelector('[data-act="talk"]').addEventListener('click', function () {
+      bubble.textContent = LINES[li++ % LINES.length];
+      mood('is-talking', 2000);
+    });
+    buddy.querySelector('[data-act="wave"]').addEventListener('click', function () {
+      bubble.textContent = 'Bonjour à vous !';
+      mood('is-waving', 1500); mood('is-happy', 1500);
+    });
   }
 
   /* ---------- 04 blouBot : commandes ---------- */

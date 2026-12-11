@@ -233,8 +233,8 @@
   }
 
   /* Rosëlys : diapositives */
-  var dTabs = document.querySelector('.deck-tabs');
-  var dScreen = document.querySelector('.deck-screen');
+  var dTabs = document.querySelector('.p-ros .deck-tabs');
+  var dScreen = document.querySelector('.p-ros .deck-screen');
   if (dTabs && dScreen) {
     tabs(dTabs, function (btn) { swap(dScreen, btn.getAttribute('data-src'), btn.getAttribute('data-alt')); });
     window.addEventListener('load', function () { preload(dTabs.querySelectorAll('[data-src]'), 'data-src'); });
@@ -304,6 +304,17 @@
       });
     });
     reply('<p class="btext">Tape une commande pour voir ce que je sais faire.</p>');
+  }
+
+  /* Au-dela du code : photos et reporting */
+  var gThumbs = document.querySelector('.gal-thumbs');
+  var gMain = document.querySelector('.gal-main');
+  if (gThumbs && gMain) tabs(gThumbs, function (btn) { swap(gMain, btn.getAttribute('data-src'), btn.getAttribute('data-alt')); });
+  var repTabs = document.querySelector('.rep-tabs');
+  var repScreen = document.querySelector('.rep-screen');
+  if (repTabs && repScreen) {
+    tabs(repTabs, function (btn) { swap(repScreen, btn.getAttribute('data-src'), btn.getAttribute('data-alt')); });
+    window.addEventListener('load', function () { preload(repTabs.querySelectorAll('[data-src]'), 'data-src'); });
   }
 
   /* ---------- 05 Rimbauche : pistes du logo ---------- */

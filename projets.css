@@ -74,7 +74,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 
 .index {
   margin-top: 2.4rem;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem;
 }
 .index a {
   display: flex; flex-direction: column; gap: 0.1rem;
@@ -435,6 +435,30 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 .rim-pistes em { display: block; font-style: normal; font-size: 0.72rem; color: #1f4d36; font-weight: 600; }
 
 /* ------------------------------------------------------------------
+   Au-dela du code
+   ------------------------------------------------------------------ */
+.beyond { margin-top: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); border: 1px solid var(--border); border-radius: 22px; scroll-margin-top: 5rem; }
+.beyond h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.12; letter-spacing: -0.015em; }
+.beyond-lead { margin-top: 0.5rem; color: var(--text-2); font-size: 1.05rem; }
+.bgrid { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
+.bcard { display: flex; flex-direction: column; gap: 1rem; }
+.bbody h3 { font-size: 1.25rem; line-height: 1.2; margin-top: 0.2rem; }
+.bbody p { color: var(--text-2); margin-top: 0.4rem; }
+.bmeta { font-weight: 600; color: var(--accent) !important; font-size: 0.9rem; margin-top: 0 !important; }
+.blink { display: inline-block; margin-top: 0.9rem; font-weight: 600; color: var(--accent); }
+.gal-main { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; transition: opacity .25s; }
+.gal-main.is-fading { opacity: 0; }
+.gal-thumbs { margin-top: 0.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.gal-thumbs button { border: 2px solid transparent; background: none; padding: 0; border-radius: 10px; overflow: hidden; position: relative; text-align: left; }
+.gal-thumbs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.gal-thumbs span { position: absolute; left: 0.35rem; bottom: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #fff; background: rgba(15,44,115,0.8); padding: 0.1rem 0.45rem; border-radius: 6px; }
+.gal-thumbs button[aria-selected="true"] { border-color: var(--accent); }
+.rep-deck { margin: 0; background: #1f4d36; }
+.rep-deck .deck-tabs { background: #173b29; }
+.rep-deck .deck-tabs button { color: #d7e6dc; }
+.rep-deck .deck-tabs button[aria-selected="true"] { background: #c9a227; color: #173b29; }
+
+/* ------------------------------------------------------------------
    Fin de page
    ------------------------------------------------------------------ */
 .outro {
@@ -472,6 +496,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
    Ecrans moyens et telephones
    ------------------------------------------------------------------ */
 @media (max-width: 980px) {
+  .bgrid { grid-template-columns: 1fr; }
   .making { grid-template-columns: 1fr; }
   .index { grid-template-columns: repeat(3, 1fr); }
   .project { grid-template-columns: 1fr; }
